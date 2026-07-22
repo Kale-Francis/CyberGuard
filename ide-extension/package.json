@@ -1,0 +1,51 @@
+{
+  "name": "cyberguard-extension",
+  "displayName": "CyberGuard: AI Security Copilot",
+  "description": "Real-time security vulnerability scanning powered by CyberGuard AI.",
+  "version": "1.0.0",
+  "publisher": "nexonic-industries",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Security"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:python"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cyberguard.scanFile",
+        "title": "CyberGuard: Scan Current File"
+      },
+      {
+        "command": "cyberguard.fixIssues",
+        "title": "CyberGuard: Auto-Fix Issues"
+      }
+    ],
+    "configuration": {
+      "title": "CyberGuard",
+      "properties": {
+        "cyberguard.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your API Key from https://cyberalert.ai/api"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0"
+  },
+  "dependencies": {
+    "@cyberguard/sdk": "file:../sdk",
+    "axios": "^1.6.0"
+  }
+}

@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
+  }
+
+  .masked-input {
+    -webkit-text-security: disc;
+  }
+}
